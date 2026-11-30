@@ -299,3 +299,22 @@
   </script>
 </body>
 </html>
+or adjuntar";
+
+      const msg = [
+        "Hola, quiero hacer un pedido en *Recargas N-BoX*:",
+        "- Plan: " + selectedPlan.name,
+        "- Cantidad: " + qty,
+        "- Total: " + formatBs(total),
+        "- Nombre Completo: " + nombre,
+        "- Perfil Deseado: " + perfil,
+        "- Teléfono Cliente: " + telefono,
+        "- Referencia Pago Móvil: " + ref
+      ].join("\n");
+
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
