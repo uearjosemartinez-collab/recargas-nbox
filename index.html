@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -14,6 +14,8 @@
       --muted: #a1a1aa;
       --border: #272736;
       --ok: #22c55e;
+      --badge-bg: #eab308;
+      --badge-text: #000;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding: 16px; line-height: 1.45; }
@@ -35,8 +37,8 @@
       margin-bottom: 14px;
     }
     .card h2 { font-size: 1rem; margin-bottom: 10px; }
-    
-    /* Guía de Pasos */
+
+    /* Guía de Pasos en Verde */
     .steps-list { list-style: none; counter-reset: step-counter; }
     .steps-list li {
       position: relative;
@@ -53,13 +55,13 @@
       top: 0;
       width: 24px;
       height: 24px;
-      background: var(--accent);
-      color: #fff;
+      background: var(--ok);
+      color: #000;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.78rem;
     }
 
@@ -73,10 +75,22 @@
       margin-bottom: 10px;
       cursor: pointer;
       background: #101018;
+      position: relative;
     }
     .plan.active { border-color: var(--accent); background: #221017; }
+    .plan-title-wrapper { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .plan-title { font-weight: 600; }
     .plan-sub { font-size: 0.82rem; color: var(--muted); }
+    .badge-pop {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
     .price { font-weight: 700; color: #ff6b72; white-space: nowrap; }
     label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
     input, select {
@@ -128,12 +142,11 @@
       <p>Alquiler de pantallas Netflix por 30 días — Pedidos directos por WhatsApp</p>
     </header>
 
-    <!-- Sección de Pasos -->
     <div class="card">
       <h2>📋 Pasos para alquilar tu pantalla</h2>
       <ol class="steps-list">
         <li><strong>Selecciona tu plan:</strong> Elige el tipo de pantalla o combo que deseas y la cantidad.</li>
-        <li><strong>Realiza el Pago Móvil:</strong> Copia los datos bancarios con un toque y haz tu pago.</li>
+        <li><strong>Realiza el Pago Móvil:</strong> Copia los datos bancarios y el monto total con un toque.</li>
         <li><strong>Llena el formulario:</strong> Escribe tu nombre, perfil deseado, número de teléfono y la referencia del pago.</li>
         <li><strong>Envía tu pedido:</strong> Presiona el botón para enviar la orden por WhatsApp y espera la entrega de tus accesos.</li>
       </ol>
@@ -143,7 +156,10 @@
       <h2>1. Elige tu plan</h2>
       <div class="plan active" data-name="1 Pantalla Netflix (30 días)" data-unit="2800" onclick="selectPlan(this)">
         <div>
-          <div class="plan-title">1 Pantalla Netflix</div>
+          <div class="plan-title-wrapper">
+            <span class="plan-title">1 Pantalla Netflix</span>
+            <span class="badge-pop">🔥 La más vendida</span>
+          </div>
           <div class="plan-sub">Duración: 30 días</div>
         </div>
         <div class="price">Bs. 2.800</div>
@@ -187,8 +203,9 @@
         <div><strong>Banco:</strong> 0172 - Bancamiga Banco Universal</div>
         <div><strong>Cédula:</strong> V-30.640.319</div>
         <div><strong>Teléfono:</strong> 0424-452-4972</div>
+        <div id="montoCopiaBox"><strong>Monto a pagar:</strong> <span id="montoCopiaText">Bs. 2.800,00</span></div>
       </div>
-      <button type="button" class="btn btn-copy" onclick="copyPago()">Copiar datos de Pago Móvil</button>
+      <button type="button" class="btn btn-copy" onclick="copyPago()">Copiar datos de Pago Móvil + Monto</button>
       <div class="copied" id="copyMsg"></div>
     </div>
 
@@ -231,20 +248,27 @@
     function updateTotal() {
       const qty = Number(document.getElementById("qty").value) || 1;
       const total = selectedPlan.unit * qty;
-      document.getElementById("totalBs").textContent = formatBs(total);
+      const totalFormatted = formatBs(total);
+      document.getElementById("totalBs").textContent = totalFormatted;
+      document.getElementById("montoCopiaText").textContent = totalFormatted;
     }
 
     function copyPago() {
+      const qty = Number(document.getElementById("qty").value) || 1;
+      const total = selectedPlan.unit * qty;
+      const totalFormatted = formatBs(total);
+
       const text = [
         "Pago Móvil - Recargas N-BoX",
         "Titular: Emilio Martinez",
         "Banco: 0172 - Bancamiga Banco Universal",
         "Cédula: V-30.640.319",
-        "Teléfono: 0424-452-4972"
+        "Teléfono: 0424-452-4972",
+        "Monto a pagar: " + totalFormatted
       ].join("\n");
 
       navigator.clipboard.writeText(text).then(() => {
-        document.getElementById("copyMsg").textContent = "Datos de Pago Móvil copiados.";
+        document.getElementById("copyMsg").textContent = "Datos de Pago Móvil y monto copiados.";
       }).catch(() => {
         document.getElementById("copyMsg").textContent = "Selecciona y copia los datos manualmente.";
       });
