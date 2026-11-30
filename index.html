@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recargas N-BoX | Pantallas Netflix</title>
+  <style>
+    :root {
+      --bg: #0b0b10;
+      --card: #151520;
+      --accent: #e50914;
+      --accent-2: #7c3aed;
+      --text: #f5f5f7;
+      --muted: #a1a1aa;
+      --border: #272736;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px; line-height: 1.45; }
+    .app { max-width: 520px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #1d102b, #2a0c12);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    header h1 { font-size: 1.35rem; letter-spacing: 0.5px; }
+    header p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card h2 { font-size: 1rem; margin-bottom: 10px; }
+    
+    /* Guía de Pasos */
+    .steps-list { list-style: none; counter-reset: step-counter; }
+    .steps-list li {
+      position: relative;
+      padding-left: 36px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+      color: #d1d1e0;
+    }
+    .steps-list li::before {
+      counter-increment: step-counter;
+      content: counter(step-counter);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 24px;
+      height: 24px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .plan {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      background: #101018;
+    }
+    .plan.active { border-color: var(--accent); background: #221017; }
+    .plan-title { font-weight: 600; }
+    .plan-sub { font-size: 0.82rem; color: var(--muted); }
+    .price { font-weight: 700; color: #ff6b72; white-space: nowrap; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d0d14;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .pago-box {
+      background: #0d0d14;
+      border: 1px dashed #3f3f58;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.88rem;
+      margin-top: 8px;
+    }
+    .pago-box div { margin-bottom: 4px; }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn-copy { background: #27273a; color: var(--text); }
+    .btn-wa { background: var(--accent); color: #fff; }
+    .copied { color: var(--ok); font-size: 0.82rem; margin-top: 6px; min-height: 18px; }
+    .total-bar {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>RECARGAS N-BOX</h1>
+      <p>Alquiler de pantallas Netflix por 30 días — Pedidos directos por WhatsApp</p>
+    </header>
+
+    <!-- Sección de Pasos -->
+    <div class="card">
+      <h2>📋 Pasos para alquilar tu pantalla</h2>
+      <ol class="steps-list">
+        <li><strong>Selecciona tu plan:</strong> Elige el tipo de pantalla o combo que deseas y la cantidad.</li>
+        <li><strong>Realiza el Pago Móvil:</strong> Copia los datos bancarios con un toque y haz tu pago.</li>
+        <li><strong>Llena el formulario:</strong> Escribe tu nombre, perfil deseado, número de teléfono y la referencia del pago.</li>
+        <li><strong>Envía tu pedido:</strong> Presiona el botón para enviar la orden por WhatsApp y espera la entrega de tus accesos.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>1. Elige tu plan</h2>
+      <div class="plan active" data-name="1 Pantalla Netflix (30 días)" data-unit="2800" onclick="selectPlan(this)">
+        <div>
+          <div class="plan-title">1 Pantalla Netflix</div>
+          <div class="plan-sub">Duración: 30 días</div>
+        </div>
+        <div class="price">Bs. 2.800</div>
+      </div>
+
+      <div class="plan" data-name="2 Pantallas Netflix (30 días)" data-unit="5600" onclick="selectPlan(this)">
+        <div>
+          <div class="plan-title">2 Pantallas Netflix</div>
+          <div class="plan-sub">Duración: 30 días</div>
+        </div>
+        <div class="price">Bs. 5.600</div>
+      </div>
+
+      <div class="plan" data-name="Cuenta Privada Completa (30 días)" data-unit="11200" onclick="selectPlan(this)">
+        <div>
+          <div class="plan-title">Cuenta Privada Completa</div>
+          <div class="plan-sub">Duración: 30 días</div>
+        </div>
+        <div class="price">Bs. 11.200</div>
+      </div>
+
+      <label for="qty">Cantidad de combos/planes</label>
+      <select id="qty" onchange="updateTotal()">
+        <option value="1" selected>1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+
+      <div class="total-bar">
+        <span>Total a pagar:</span>
+        <span id="totalBs">Bs. 2.800,00</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Datos para Pago Móvil</h2>
+      <div class="pago-box" id="pagoDatos">
+        <div><strong>Titular:</strong> Emilio Martinez</div>
+        <div><strong>Banco:</strong> 0172 - Bancamiga Banco Universal</div>
+        <div><strong>Cédula:</strong> V-30.640.319</div>
+        <div><strong>Teléfono:</strong> 0424-452-4972</div>
+      </div>
+      <button type="button" class="btn btn-copy" onclick="copyPago()">Copiar datos de Pago Móvil</button>
+      <div class="copied" id="copyMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>3. Completa tu pedido</h2>
+      <label for="clienteNombre">Nombre completo</label>
+      <input type="text" id="clienteNombre" placeholder="Ej. Carlos Pérez" />
+
+      <label for="clientePerfil">Nombre del perfil a asignar</label>
+      <input type="text" id="clientePerfil" placeholder="Ej. Perfil Carlos / Familia" />
+
+      <label for="clienteTelefono">Número de teléfono de contacto</label>
+      <input type="tel" id="clienteTelefono" placeholder="Ej. 0412-1234567" />
+
+      <label for="refPago">Número de referencia del Pago Móvil</label>
+      <input type="text" id="refPago" placeholder="Ej. 123456" />
+
+      <button type="button" class="btn btn-wa" onclick="sendWhatsApp()">Enviar pedido por WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "584244524972";
+    let selectedPlan = { name: "1 Pantalla Netflix (30 días)", unit: 2800 };
+
+    function selectPlan(el) {
+      document.querySelectorAll(".plan").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      selectedPlan = {
+        name: el.getAttribute("data-name"),
+        unit: Number(el.getAttribute("data-unit"))
+      };
+      updateTotal();
+    }
+
+    function formatBs(amount) {
+      return "Bs. " + amount.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function updateTotal() {
+      const qty = Number(document.getElementById("qty").value) || 1;
+      const total = selectedPlan.unit * qty;
+      document.getElementById("totalBs").textContent = formatBs(total);
+    }
+
+    function copyPago() {
+      const text = [
+        "Pago Móvil - Recargas N-BoX",
+        "Titular: Emilio Martinez",
+        "Banco: 0172 - Bancamiga Banco Universal",
+        "Cédula: V-30.640.319",
+        "Teléfono: 0424-452-4972"
+      ].join("\n");
+
+      navigator.clipboard.writeText(text).then(() => {
+        document.getElementById("copyMsg").textContent = "Datos de Pago Móvil copiados.";
+      }).catch(() => {
+        document.getElementById("copyMsg").textContent = "Selecciona y copia los datos manualmente.";
+      });
+    }
+
+    function sendWhatsApp() {
+      const qty = Number(document.getElementById("qty").value) || 1;
+      const total = selectedPlan.unit * qty;
+      const nombre = document.getElementById("clienteNombre").value.trim() || "No indicado";
+      const perfil = document.getElementById("clientePerfil").value.trim() || "No indicado";
+      const telefono = document.getElementById("clienteTelefono").value.trim() || "No indicado";
+      const ref = document.getElementById("refPago").value.trim() || "Pendiente por adjuntar";
+
+      const msg = [
+        "Hola, quiero hacer un pedido en *Recargas N-BoX*:",
+        "- Plan: " + selectedPlan.name,
+        "- Cantidad: " + qty,
+        "- Total: " + formatBs(total),
+        "- Nombre Completo: " + nombre,
+        "- Perfil Deseado: " + perfil,
+        "- Teléfono Cliente: " + telefono,
+        "- Referencia Pago Móvil: " + ref
+      ].join("\n");
+
+      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
