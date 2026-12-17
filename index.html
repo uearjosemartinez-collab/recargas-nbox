@@ -123,7 +123,9 @@
     }
     .btn-copy { background: #27273a; color: var(--text); }
     .btn-wa { background: var(--accent); color: #fff; }
+    .btn-msg { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
     .copied { color: var(--ok); font-size: 0.82rem; margin-top: 6px; min-height: 18px; }
+    .help-note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
     .total-bar {
       display: flex;
       justify-content: space-between;
@@ -148,13 +150,13 @@
         <li><strong>Selecciona tu plan:</strong> Elige el tipo de pantalla o combo que deseas y la cantidad.</li>
         <li><strong>Realiza el Pago Móvil:</strong> Copia los datos bancarios y el monto total con un toque.</li>
         <li><strong>Llena el formulario:</strong> Escribe tu nombre, perfil deseado, número de teléfono y la referencia del pago.</li>
-        <li><strong>Envía tu pedido:</strong> Presiona el botón para enviar la orden por WhatsApp y espera la entrega de tus accesos.</li>
+        <li><strong>Envía tu pedido:</strong> Presiona el botón de WhatsApp (o copia el mensaje si usas WhatsApp Business).</li>
       </ol>
     </div>
 
     <div class="card">
       <h2>1. Elige tu plan</h2>
-      <div class="plan active" data-name="1 Pantalla Netflix (30 días)" data-unit="2800" onclick="selectPlan(this)">
+      <div class="plan active" data-name="1 Pantalla Netflix (30 días)" data-unit="2850" onclick="selectPlan(this)">
         <div>
           <div class="plan-title-wrapper">
             <span class="plan-title">1 Pantalla Netflix</span>
@@ -162,23 +164,23 @@
           </div>
           <div class="plan-sub">Duración: 30 días</div>
         </div>
-        <div class="price">Bs. 2.800</div>
+        <div class="price">Bs. 2.850</div>
       </div>
 
-      <div class="plan" data-name="2 Pantallas Netflix (30 días)" data-unit="5600" onclick="selectPlan(this)">
+      <div class="plan" data-name="2 Pantallas Netflix (30 días)" data-unit="5700" onclick="selectPlan(this)">
         <div>
           <div class="plan-title">2 Pantallas Netflix</div>
           <div class="plan-sub">Duración: 30 días</div>
         </div>
-        <div class="price">Bs. 5.600</div>
+        <div class="price">Bs. 5.700</div>
       </div>
 
-      <div class="plan" data-name="Cuenta Privada Completa (30 días)" data-unit="11200" onclick="selectPlan(this)">
+      <div class="plan" data-name="Cuenta Privada Completa (30 días)" data-unit="11400" onclick="selectPlan(this)">
         <div>
           <div class="plan-title">Cuenta Privada Completa</div>
           <div class="plan-sub">Duración: 30 días</div>
         </div>
-        <div class="price">Bs. 11.200</div>
+        <div class="price">Bs. 11.400</div>
       </div>
 
       <label for="qty">Cantidad de combos/planes</label>
@@ -192,7 +194,7 @@
 
       <div class="total-bar">
         <span>Total a pagar:</span>
-        <span id="totalBs">Bs. 2.800,00</span>
+        <span id="totalBs">Bs. 2.850,00</span>
       </div>
     </div>
 
@@ -201,9 +203,9 @@
       <div class="pago-box" id="pagoDatos">
         <div><strong>Titular:</strong> Emilio Martinez</div>
         <div><strong>Banco:</strong> 0172 - Bancamiga Banco Universal</div>
-        <div><strong>Cédula:</strong> V-30640319</div>
+        <div><strong>Cédula:</strong> V-30.640.319</div>
         <div><strong>Teléfono:</strong> 0424-452-4972</div>
-        <div id="montoCopiaBox"><strong>Monto a pagar:</strong> <span id="montoCopiaText">Bs. 2.800,00</span></div>
+        <div id="montoCopiaBox"><strong>Monto a pagar:</strong> <span id="montoCopiaText">Bs. 2.850,00</span></div>
       </div>
       <button type="button" class="btn btn-copy" onclick="copyPago()">Copiar datos de Pago Móvil + Monto</button>
       <div class="copied" id="copyMsg"></div>
@@ -224,12 +226,15 @@
       <input type="text" id="refPago" placeholder="Ej. 123456" />
 
       <button type="button" class="btn btn-wa" onclick="sendWhatsApp()">Enviar pedido por WhatsApp</button>
+      <button type="button" class="btn btn-msg" onclick="copyOrderMessage()">Copiar mensaje del pedido (para WhatsApp Business)</button>
+      <div class="copied" id="orderCopyMsg"></div>
+      <p class="help-note">Si tu teléfono intenta abrir la tienda por usar WhatsApp Business, copia el mensaje y pégalo en el chat al 0424-452-4972.</p>
     </div>
   </div>
 
   <script>
     const WHATSAPP_NUMBER = "584244524972";
-    let selectedPlan = { name: "1 Pantalla Netflix (30 días)", unit: 2800 };
+    let selectedPlan = { name: "1 Pantalla Netflix (30 días)", unit: 2850 };
 
     function selectPlan(el) {
       document.querySelectorAll(".plan").forEach(p => p.classList.remove("active"));
@@ -253,6 +258,26 @@
       document.getElementById("montoCopiaText").textContent = totalFormatted;
     }
 
+    function buildOrderMessage() {
+      const qty = Number(document.getElementById("qty").value) || 1;
+      const total = selectedPlan.unit * qty;
+      const nombre = document.getElementById("clienteNombre").value.trim() || "No indicado";
+      const perfil = document.getElementById("clientePerfil").value.trim() || "No indicado";
+      const telefono = document.getElementById("clienteTelefono").value.trim() || "No indicado";
+      const ref = document.getElementById("refPago").value.trim() || "Pendiente por adjuntar";
+
+      return [
+        "Hola, quiero hacer un pedido en *Recargas N-BoX*:",
+        "- Plan: " + selectedPlan.name,
+        "- Cantidad: " + qty,
+        "- Total: " + formatBs(total),
+        "- Nombre Completo: " + nombre,
+        "- Perfil Deseado: " + perfil,
+        "- Teléfono Cliente: " + telefono,
+        "- Referencia Pago Móvil: " + ref
+      ].join("\n");
+    }
+
     function copyPago() {
       const qty = Number(document.getElementById("qty").value) || 1;
       const total = selectedPlan.unit * qty;
@@ -260,8 +285,9 @@
 
       const text = [
         "Pago Móvil - Recargas N-BoX",
+        "Titular: Emilio Martinez",
         "Banco: 0172 - Bancamiga Banco Universal",
-        "Documento: V-30640319",
+        "Cédula: V-30.640.319",
         "Teléfono: 0424-452-4972",
         "Monto a pagar: " + totalFormatted
       ].join("\n");
@@ -273,45 +299,18 @@
       });
     }
 
-    function sendWhatsApp() {
-      const qty = Number(document.getElementById("qty").value) || 1;
-      const total = selectedPlan.unit * qty;
-      const nombre = document.getElementById("clienteNombre").value.trim() || "No indicado";
-      const perfil = document.getElementById("clientePerfil").value.trim() || "No indicado";
-      const telefono = document.getElementById("clienteTelefono").value.trim() || "No indicado";
-      const ref = document.getElementById("refPago").value.trim() || "Pendiente por adjuntar";
-
-      const msg = [
-        "Hola, quiero hacer un pedido en *Recargas N-BoX*:",
-        "- Plan: " + selectedPlan.name,
-        "- Cantidad: " + qty,
-        "- Total: " + formatBs(total),
-        "- Nombre Completo: " + nombre,
-        "- Perfil Deseado: " + perfil,
-        "- Teléfono Cliente: " + telefono,
-        "- Referencia Pago Móvil: " + ref
-      ].join("\n");
-
-      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
-      window.open(url, "_blank");
+    function copyOrderMessage() {
+      const msg = buildOrderMessage();
+      navigator.clipboard.writeText(msg).then(() => {
+        document.getElementById("orderCopyMsg").textContent = "Mensaje del pedido copiado. Pégalo en tu WhatsApp Business.";
+      }).catch(() => {
+        document.getElementById("orderCopyMsg").textContent = "No se pudo copiar automáticamente.";
+      });
     }
-  </script>
-</body>
-</html>
-or adjuntar";
 
-      const msg = [
-        "Hola, quiero hacer un pedido en *Recargas N-BoX*:",
-        "- Plan: " + selectedPlan.name,
-        "- Cantidad: " + qty,
-        "- Total: " + formatBs(total),
-        "- Nombre Completo: " + nombre,
-        "- Perfil Deseado: " + perfil,
-        "- Teléfono Cliente: " + telefono,
-        "- Referencia Pago Móvil: " + ref
-      ].join("\n");
-
-      const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+    function sendWhatsApp() {
+      const msg = buildOrderMessage();
+      const url = "https://api.whatsapp.com/send?phone=" + WHATSAPP_NUMBER + "&text=" + encodeURIComponent(msg);
       window.open(url, "_blank");
     }
   </script>
