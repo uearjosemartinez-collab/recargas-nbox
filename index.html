@@ -141,7 +141,7 @@
   <div class="app">
     <header>
       <h1>RECARGAS N-BOX</h1>
-      <p>Alquiler de pantallas Netflix por 30 días — Pedidos directos por WhatsApp</p>
+      <p>Alquiler de pantallas Netflix — Pedidos directos por WhatsApp</p>
     </header>
 
     <div class="card">
@@ -149,13 +149,23 @@
       <ol class="steps-list">
         <li><strong>Selecciona tu plan:</strong> Elige el tipo de pantalla o combo que deseas y la cantidad.</li>
         <li><strong>Realiza el Pago Móvil:</strong> Copia los datos bancarios y el monto total con un toque.</li>
-        <li><strong>Llena el formulario:</strong> Escribe tu nombre, perfil deseado, número de teléfono y la referencia del pago.</li>
+        <li><strong>Llena el formulario:</strong> Indica si es contratación o recarga, tu nombre, perfil, teléfono y referencia.</li>
         <li><strong>Envía tu pedido:</strong> Presiona el botón de WhatsApp (o copia el mensaje si usas WhatsApp Business).</li>
       </ol>
     </div>
 
     <div class="card">
       <h2>1. Elige tu plan</h2>
+      <div class="plan" data-name="1 Pantalla Netflix (15 días)" data-unit="1425" onclick="selectPlan(this)">
+        <div>
+          <div class="plan-title-wrapper">
+            <span class="plan-title">1 Pantalla Netflix</span>
+          </div>
+          <div class="plan-sub">Duración: 15 días (solo 1 pantalla)</div>
+        </div>
+        <div class="price">Bs. 1.425</div>
+      </div>
+
       <div class="plan active" data-name="1 Pantalla Netflix (30 días)" data-unit="2850" onclick="selectPlan(this)">
         <div>
           <div class="plan-title-wrapper">
@@ -213,6 +223,12 @@
 
     <div class="card">
       <h2>3. Completa tu pedido</h2>
+      <label for="tipoSolicitud">Tipo de solicitud</label>
+      <select id="tipoSolicitud">
+        <option value="Contratación por primera vez" selected>Contratación por primera vez</option>
+        <option value="Recarga / Renovación">Recarga / Renovación</option>
+      </select>
+
       <label for="clienteNombre">Nombre completo</label>
       <input type="text" id="clienteNombre" placeholder="Ej. Carlos Pérez" />
 
@@ -261,6 +277,7 @@
     function buildOrderMessage() {
       const qty = Number(document.getElementById("qty").value) || 1;
       const total = selectedPlan.unit * qty;
+      const tipo = document.getElementById("tipoSolicitud").value;
       const nombre = document.getElementById("clienteNombre").value.trim() || "No indicado";
       const perfil = document.getElementById("clientePerfil").value.trim() || "No indicado";
       const telefono = document.getElementById("clienteTelefono").value.trim() || "No indicado";
@@ -268,6 +285,7 @@
 
       return [
         "Hola, quiero hacer un pedido en *Recargas N-BoX*:",
+        "- Tipo: " + tipo,
         "- Plan: " + selectedPlan.name,
         "- Cantidad: " + qty,
         "- Total: " + formatBs(total),
